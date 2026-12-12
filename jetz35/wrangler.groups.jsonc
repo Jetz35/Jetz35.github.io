@@ -1,0 +1,30 @@
+{
+  "name": "jetz35-groups",
+  "main": "dist/server/index.js",
+  "base_dir": "dist/server",
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "**/*.js",
+        "**/*.mjs"
+      ]
+    }
+  ],
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist/client"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jetz35-groups",
+      "database_id": "94ffef5d-672b-43d7-a77d-3f25fc6fe283"
+    }
+  ]
+}

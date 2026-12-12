@@ -1,6 +1,6 @@
 # Jetz35
 
-[Portfolio](https://jetz35.sagehotel65.chatgpt.site) · [Host a room](https://jetz35.sagehotel65.chatgpt.site/groups) · [Bible reader](https://jetz35.sagehotel65.chatgpt.site/bible/)
+[Portfolio](https://jetz35.github.io/) · [Host a room](https://jetz35-groups.jetz35.workers.dev/groups) · [Bible reader](https://jetz35-groups.jetz35.workers.dev/bible/)
 
 ## Random Group Generator
 
@@ -16,7 +16,7 @@ The included texts are [Chinese Union Version](https://ebible.org/details.php?id
 
 ## Development
 
-The root page links to the hosted apps. The server and client source live in [jetz35](jetz35). The group API uses Cloudflare D1. Static hosting alone cannot coordinate rooms.
+GitHub Pages serves the portfolio. Both apps run directly on Cloudflare Workers, with a D1 database in Asia-Pacific for shared rooms. The server and client source live in [jetz35](jetz35).
 
 From `jetz35`, run `npm ci` and `npm run build`. For the first local run, apply the schema and launch the server.
 
@@ -26,3 +26,5 @@ npm start -- --port 8787
 ```
 
 Run `node --test tests/bible.test.mjs` and, while the server is running, `node tests/rooms.mjs`.
+
+To update the existing Cloudflare deployment, run `npm run build` in `jetz35`, then `npx wrangler deploy --config wrangler.groups.jsonc` from the same directory while signed in to the owning account. The production database is already initialized. A GitHub push only updates the static portfolio.
