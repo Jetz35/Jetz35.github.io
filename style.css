@@ -1,4 +1,10 @@
 @font-face {
+  font-family: Chewy;
+  src: url("chewy.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "DM Sans";
   src: url("dm-sans.woff2") format("woff2");
   font-weight: 100 1000;
@@ -31,11 +37,17 @@ a:hover, .links a { text-decoration: underline; }
 .links a { text-decoration-color: #acb4ac; }
 .links a:first-child, small { color: #196252; }
 .links a:hover { text-decoration-color: currentColor; }
-.intro { padding: clamp(56px, 7vw, 96px) 0; }
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 28%;
+  column-gap: 6%;
+  padding: clamp(40px, 5vw, 72px) 0;
+}
+.intro img { grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; align-self: center; }
 h1, h2, h3, p { margin: 0; }
-h1 { font: 400 clamp(44px, 7vw, 80px)/1.1 Georgia, serif; letter-spacing: -.055em; }
+h1 { font: 400 clamp(44px, 5.4vw, 56px)/1.15 Chewy, cursive; align-self: end; }
 p { color: #515953; max-width: 50ch; margin-top: 8px; }
-.intro p { font-size: clamp(18px, 2vw, 21px); margin-top: 18px; }
+.intro p { font-size: clamp(18px, 2vw, 21px); margin-top: 14px; text-wrap: balance; }
 h2 {
   font-size: 13px;
   text-transform: uppercase;
@@ -56,4 +68,10 @@ small { font-size: 13px; font-weight: 550; letter-spacing: normal; }
   article { flex-direction: column; align-items: flex-start; gap: 16px; }
   nav { gap: 18px; }
   header { padding: 20px 0; }
+}
+@media (max-width: 620px) {
+  .intro { grid-template-columns: 1fr 31%; column-gap: 3%; }
+  .intro img { grid-row: 1; }
+  .intro p { grid-column: 1 / -1; }
+  h1 { align-self: center; font-size: clamp(30px, 9vw, 44px); }
 }
